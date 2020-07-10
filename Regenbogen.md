@@ -21,16 +21,16 @@ die Funktion gibt für die Eingabeparameter due CHSV Farbe der LED currentLED zu
 mit einer Schleife über alle LEDs in einem Streifen lässt sich ein wunderschöner blumiger Regenbogen erzeugen:
 
 
-    'for (int i=0; i<LED_NUM_INFINITY; i++) {
+    for (int i=0; i<LED_NUM_INFINITY; i++) {
         CHSV hsv = rainbow_at_led(i, LED_NUM_INFINITY, 0);
         led_main_inf[i] = hsv;
     
-    }`
+    }
 
 Mit dem Parameter **initH** lässt sich ein durchlaufender Regenbogen erzeugen:
 In jedem Programmdurchlauf wird ein Regenbogen mit **initH** erzeugt. Im nächsten Programmdurchlauf wird dann initH um einen Wert erhöht und so der Farbwert am Anfang des LED Streifens geändert. So entsteht der laufende Effekt.
 
-   `uint8_t update_LED_rainbow(uint8_t deltaH, uint8_t lastH) {
+    uint8_t update_LED_rainbow(uint8_t deltaH, uint8_t lastH) {
       for (int i=0; i<LED_NUM_INFINITY; i++) {
         if ((lastH+deltaH)<=255) {
           // wenn die H Komponente im nächsten Schritt noch im Bereich 0-255 liegt
@@ -54,11 +54,11 @@ In jedem Programmdurchlauf wird ein Regenbogen mit **initH** erzeugt. Im nächst
       //Serial.println("nextH = " + String(nextH));
       //Serial.println("=================================");
       return nextH;
-    }`
+    }
 
 **deltaH** gibt die Schrittweite an, mit der sich die Startfarbe ändert. Damit lässt sich unter Anderem die Geschwindigkeit des Durchlaufs einstellen. **lastH** ist der Farbwert des letzten Durchlaufs und wird von der Funktion zurückgegeben. Der muss dann im nächsten Programmdurchlauf wieder der Funktion übergebene werden.
 
 So sieht dann der Code in der main-Funktion aus
 
-`   // berechne die LED Arrays mit Regenbogen neu
-    lastH = update_LED_rainbow(DELTA_H, lastH);`
+    // berechne die LED Arrays mit Regenbogen neu
+    lastH = update_LED_rainbow(DELTA_H, lastH);
