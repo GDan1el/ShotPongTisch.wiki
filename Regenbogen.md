@@ -30,8 +30,7 @@ mit einer Schleife über alle LEDs in einem Streifen lässt sich ein wunderschö
 Mit dem Parameter **initH** lässt sich ein durchlaufender Regenbogen erzeugen:
 In jedem Programmdurchlauf wird ein Regenbogen mit **initH** erzeugt. Im nächsten Programmdurchlauf wird dann initH um einen Wert erhöht und so der Farbwert am Anfang des LED Streifens geändert. So entsteht der laufende Effekt.
 
-`
-    uint8_t update_LED_rainbow(uint8_t deltaH, uint8_t lastH) {
+   `uint8_t update_LED_rainbow(uint8_t deltaH, uint8_t lastH) {
       for (int i=0; i<LED_NUM_INFINITY; i++) {
         if ((lastH+deltaH)<=255) {
           // wenn die H Komponente im nächsten Schritt noch im Bereich 0-255 liegt
@@ -61,5 +60,5 @@ In jedem Programmdurchlauf wird ein Regenbogen mit **initH** erzeugt. Im nächst
 
 So sieht dann der Code in der main-Funktion aus
 
-`// berechne die LED Arrays mit Regenbogen neu
-  lastH = update_LED_rainbow(DELTA_H, lastH);`
+`   // berechne die LED Arrays mit Regenbogen neu
+    lastH = update_LED_rainbow(DELTA_H, lastH);`
