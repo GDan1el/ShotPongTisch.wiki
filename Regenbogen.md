@@ -21,13 +21,11 @@ die Funktion gibt für die Eingabeparameter due CHSV Farbe der LED currentLED zu
 mit einer Schleife über alle LEDs in einem Streifen lässt sich ein wunderschöner blumiger Regenbogen erzeugen:
 
 
-`
-    for (int i=0; i<LED_NUM_INFINITY; i++) {
+    'for (int i=0; i<LED_NUM_INFINITY; i++) {
         CHSV hsv = rainbow_at_led(i, LED_NUM_INFINITY, 0);
         led_main_inf[i] = hsv;
     
-    }
-`
+    }`
 
 Mit dem Parameter **initH** lässt sich ein durchlaufender Regenbogen erzeugen:
 In jedem Programmdurchlauf wird ein Regenbogen mit **initH** erzeugt. Im nächsten Programmdurchlauf wird dann initH um einen Wert erhöht und so der Farbwert am Anfang des LED Streifens geändert. So entsteht der laufende Effekt.
