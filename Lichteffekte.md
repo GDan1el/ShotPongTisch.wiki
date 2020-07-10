@@ -2,7 +2,7 @@ Hier können wir alle möglichen Lichteffekte auszählen, die wir erschaffen wol
 
 * statische Farbe: eine Farbe die langweilig überhaupt nichts macht
 * pulsierende Farbe: eine Farbe die in der Helligkeit pulsiert
-* Regenbogen: ja ein durchlaufender Regenbogen wie er jetzt schon ist
+* [[Regenbogen|Regenbogen]]: ja ein durchlaufender Regenbogen wie er jetzt schon ist
 * rundum laufende Farbe: ein (zwei, drei...) heller 'Lichtpunkt' der rundum läuft und einen immer dunkler werdenden Scheif hinter sich herzieht
 * Treffer-Animation: irgendwas nices für das Team das einen Treffer erziehlt
 * Looser-Animation: irgendwas nicht so nices für das Team das einen Treffer kassiert
