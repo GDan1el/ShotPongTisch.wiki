@@ -13,7 +13,7 @@ Die Funktion ist dabei mit den Parametern **currentLED** , **numLED ** und **ini
       }
       //Serial.println("LED " + String(currentLED) + ": " + String(H));
       return CHSV(uint8_t(H), 255, 255); // für die aktuelle LED den H Anteil bestimmen, S und V auf max
-    }` 
+    } ` 
 
 
 die Funktion gibt für die Eingabeparameter due CHSV Farbe der LED currentLED zurück. Diese kann direkt in ein CRGB Array gespeichert werden. Die Konvertierung zw. RGB und HSV Farbraum macht die FastLED Bbliothek.
@@ -22,43 +22,42 @@ mit einer Schleife über alle LEDs in einem Streifen lässt sich ein wunderschö
 
 
 `
-for (int i=0; i<LED_NUM_INFINITY; i++) {
-    CHSV hsv = rainbow_at_led(i, LED_NUM_INFINITY, 0);
-    led_main_inf[i] = hsv;
+    for (int i=0; i<LED_NUM_INFINITY; i++) {
+        CHSV hsv = rainbow_at_led(i, LED_NUM_INFINITY, 0);
+        led_main_inf[i] = hsv;
     
-  }
+    }
 `
 
 Mit dem Parameter **initH** lässt sich ein durchlaufender Regenbogen erzeugen:
 In jedem Programmdurchlauf wird ein Regenbogen mit **initH** erzeugt. Im nächsten Programmdurchlauf wird dann initH um einen Wert erhöht und so der Farbwert am Anfang des LED Streifens geändert. So entsteht der laufende Effekt.
 
 `
-uint8_t update_LED_rainbow(uint8_t deltaH, uint8_t lastH) {
-  for (int i=0; i<LED_NUM_INFINITY; i++) {
-    if ((lastH+deltaH)<=255) {
-      // wenn die H Komponente im nächsten Schritt noch im Bereich 0-255 liegt
-      led_main_inf[i] = rainbow_at_led(i, LED_NUM_INFINITY, lastH+deltaH);
-      led_slave_inf[i] = rainbow_at_led(i, LED_NUM_INFINITY, lastH+deltaH);
-    } else {
-      // wenn das nächste H einen Wert größer 255 (>=256) hätte
-      // übergib den Wert der Summe, der den "Überlauf" darstellt
-      led_main_inf[i] = rainbow_at_led(i, LED_NUM_INFINITY, (lastH+deltaH)%255); 
-      led_slave_inf[i] = rainbow_at_led(i, LED_NUM_INFINITY, (lastH+deltaH)%255);
-    }
+    uint8_t update_LED_rainbow(uint8_t deltaH, uint8_t lastH) {
+      for (int i=0; i<LED_NUM_INFINITY; i++) {
+        if ((lastH+deltaH)<=255) {
+          // wenn die H Komponente im nächsten Schritt noch im Bereich 0-255 liegt
+          led_main_inf[i] = rainbow_at_led(i, LED_NUM_INFINITY, lastH+deltaH);
+          led_slave_inf[i] = rainbow_at_led(i, LED_NUM_INFINITY, lastH+deltaH);
+        } else {
+          // wenn das nächste H einen Wert größer 255 (>=256) hätte
+          // übergib den Wert der Summe, der den "Überlauf" darstellt
+          led_main_inf[i] = rainbow_at_led(i, LED_NUM_INFINITY, (lastH+deltaH)%255); 
+          led_slave_inf[i] = rainbow_at_led(i, LED_NUM_INFINITY, (lastH+deltaH)%255);
+        }
     
-  }
+      }
   
-  uint8_t nextH = lastH+deltaH;
+      uint8_t nextH = lastH+deltaH;
 
-  if (nextH > 256) {
-    // wenn nextH 255 übersteigen sollte, dann gib den Übertrag zurück
-    nextH = nextH%255;
-  }
-  //Serial.println("nextH = " + String(nextH));
-  //Serial.println("=================================");
-  return nextH;
-}
-`
+      if (nextH > 256) {
+        // wenn nextH 255 übersteigen sollte, dann gib den Übertrag zurück
+        nextH = nextH%255;
+      }
+      //Serial.println("nextH = " + String(nextH));
+      //Serial.println("=================================");
+      return nextH;
+    }`
 
 **deltaH** gibt die Schrittweite an, mit der sich die Startfarbe ändert. Damit lässt sich unter Anderem die Geschwindigkeit des Durchlaufs einstellen. **lastH** ist der Farbwert des letzten Durchlaufs und wird von der Funktion zurückgegeben. Der muss dann im nächsten Programmdurchlauf wieder der Funktion übergebene werden.
 
