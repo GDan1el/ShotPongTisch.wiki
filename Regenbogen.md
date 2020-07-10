@@ -3,7 +3,7 @@ Die Funktion ist dabei mit den Parametern **currentLED** , **numLED ** und **ini
 **numLED** ist die Anzahl der LEDs auf dem Streifen. **currentLED** ist die Position der LED auf dem LED, für die in diesem Durchlauf der Farbwert berechnet werden soll. Mit diesen beiden Parametern lässt sich der Regenbogen so erzeugen, dass der Übergang am Ende und Anfang stetig ist. Also die Farbe der letzten LED geht smooth in die der ersten LED über. **initH** bestimmt den Farbwert für die erste LED. Damit lässt sich quasi die Startfarbe des Regenbogens erzeugen.
 
 
-    `    CHSV rainbow_at_led(int currentLED, int numLED, uint8_t initH) {
+    CHSV rainbow_at_led(int currentLED, int numLED, uint8_t initH) {
       // erstelle einen Regenbogeneffekt und gebe die Farbe an der Stelle currentLED zurück
       // Berechne die Schrittweite für den H Anteil der Farbe
  
@@ -13,7 +13,7 @@ Die Funktion ist dabei mit den Parametern **currentLED** , **numLED ** und **ini
       }
       //Serial.println("LED " + String(currentLED) + ": " + String(H));
       return CHSV(uint8_t(H), 255, 255); // für die aktuelle LED den H Anteil bestimmen, S und V auf max
-    } ` 
+    }  
 
 
 die Funktion gibt für die Eingabeparameter due CHSV Farbe der LED currentLED zurück. Diese kann direkt in ein CRGB Array gespeichert werden. Die Konvertierung zw. RGB und HSV Farbraum macht die FastLED Bbliothek.
