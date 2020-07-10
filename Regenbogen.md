@@ -1,6 +1,6 @@
 Mit dem Regenbogen wird für jede LED eine Farbe entsprechend des Farbspektrumns erzeugt. Der Farbdurchlauf wird im HSV Farbraum durchgeführt. Die Sättigung S und die Helligkeit V haben immer den Wert 255 (also höchster Wert). Der Farbwert H, welcher den Farbton angibt, wird für jede LED ein wenig erhöht. Somit ensteht enlang des LED Streifens ein kontinuierlicher Farbverlauf.
-Die Funktion ist dabei mit den Parametern **currentLED**, **numLED **und **initH **parametrisierbar. 
-**numLED **ist die Anzahl der LEDs auf dem Streifen. **currentLED** ist die Position der LED auf dem LED, für die in diesem Durchlauf der Farbwert berechnet werden soll. Mit diesen beiden Parametern lässt sich der Regenbogen so erzeugen, dass der Übergang am Ende und Anfang stetig ist. Also die Farbe der letzten LED geht smooth in die der ersten LED über. **initH** bestimmt den Farbwert für die erste LED. Damit lässt sich quasi die Startfarbe des Regenbogens erzeugen.
+Die Funktion ist dabei mit den Parametern **currentLED** , **numLED **und **initH **parametrisierbar. 
+**numLED** ist die Anzahl der LEDs auf dem Streifen. **currentLED** ist die Position der LED auf dem LED, für die in diesem Durchlauf der Farbwert berechnet werden soll. Mit diesen beiden Parametern lässt sich der Regenbogen so erzeugen, dass der Übergang am Ende und Anfang stetig ist. Also die Farbe der letzten LED geht smooth in die der ersten LED über. **initH** bestimmt den Farbwert für die erste LED. Damit lässt sich quasi die Startfarbe des Regenbogens erzeugen.
 
 `CHSV rainbow_at_led(int currentLED, int numLED, uint8_t initH) {
   // erstelle einen Regenbogeneffekt und gebe die Farbe an der Stelle currentLED zurück
