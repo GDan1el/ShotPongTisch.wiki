@@ -1,1 +1,1 @@
-test
+Das Menü soll über drei, im Rahmen eingelassene Tasten gesteuert werden. Diese befinden sich auf jeder Spielfeldseite. Durch das Betätigen der mittleren Taste wird das ausgewählte Menü gewechselt. Die beiden äußeren Tasten ermöglichen das Durchschalten verschiedener Modi. 
